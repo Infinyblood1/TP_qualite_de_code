@@ -2,15 +2,15 @@
 
 class Remise
 {
-    private float $taux;
+    private float $remise;
 
     public function __construct(float $taux = 10)
     {
-        $this->taux = $taux;
+        $this->remise = $taux;
     }
 
     public function calculer(float $montant): float
     {
-        return $montant * ($this->taux / 100);
+        return $montant * ($this->remise / 100);
     }
 }
