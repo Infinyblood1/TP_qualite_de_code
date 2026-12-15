@@ -8,7 +8,7 @@
 
     <h1>Calculer une remise de 10 %</h1>
 
-    <form method="POST" action="">
+    <form method="POST">
         <label for="montant">Entrez un montant :</label>
 
         <input
@@ -24,22 +24,35 @@
     </form>
 
     <?php
+
+    require_once __DIR__ . '/../src/Remise.php';
+
     if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
-        $montant = filter_input(INPUT_POST, "montant", FILTER_VALIDATE_FLOAT);
+        $montant = filter_input(
+            INPUT_POST,
+            "montant",
+            FILTER_VALIDATE_FLOAT
+        );
 
         if ($montant !== false && $montant !== null && $montant >= 0) {
 
-            $remise = $montant * 0.10;
+            $remise = new Remise();
+
+            $resultat = $remise->calculer($montant);
 
             echo "<h2>Résultat</h2>";
+
             echo "Montant saisi : " . htmlspecialchars((string)$montant) . " €<br>";
-            echo "Remise de 10 % : " . number_format($remise, 2) . " €";
+
+            echo "Remise de 10 % : " .
+                number_format($resultat, 2) . " €";
 
         } else {
-            echo "<p>Veuillez saisir un montant valide.</p>";
+            echo "<p>Montant invalide.</p>";
         }
     }
+
     ?>
 
 </body>
